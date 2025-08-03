@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="BioApp.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:sf="clr-namespace:Syncfusion.Maui.Toolkit.SegmentedControl;assembly=Syncfusion.Maui.Toolkit"
+    xmlns:authPages="clr-namespace:BioApp.Main.FrontEnd.Modules.Autentication.Pages"
+    xmlns:loadingPages="clr-namespace:BioApp.Main.FrontEnd.Modules.Start.Pages"
+    xmlns:aboutPages="clr-namespace:BioApp.Main.FrontEnd.Modules.About.Pages"
+    Shell.FlyoutBehavior="Flyout"
+ 
+    Title="BioApp">
+
+    <ShellContent
+        Title="LoadingPage"
+        ContentTemplate="{DataTemplate loadingPages:LoadingPage}"
+        Route="LoadingPage"
+        Shell.FlyoutItemIsVisible="False"
+    />
+
+    <ShellContent
+        Title="Inicio de sesión"
+        ContentTemplate="{DataTemplate authPages:LoginPage}"
+        Route="LoginPage"
+        Shell.FlyoutItemIsVisible="False"
+    />
+
+    <ShellContent
+        Title="Acerca de"
+        ContentTemplate="{DataTemplate aboutPages:AboutPage}"
+        Route="AboutPage"
+    />
+    
+    
+
+
+    <!--<Shell.FlyoutFooter>
+        <Grid Padding="15">
+            <sf:SfSegmentedControl x:Name="ThemeSegmentedControl" 
+                VerticalOptions="Center" HorizontalOptions="Center" SelectionChanged="SfSegmentedControl_SelectionChanged"
+                SegmentWidth="40" SegmentHeight="40">
+                <sf:SfSegmentedControl.ItemsSource>
+                    <x:Array Type="{x:Type sf:SfSegmentItem}">
+                        <sf:SfSegmentItem ImageSource="{StaticResource IconLight}"/>
+                        <sf:SfSegmentItem ImageSource="{StaticResource IconDark}"/>
+                    </x:Array>
+                </sf:SfSegmentedControl.ItemsSource>
+            </sf:SfSegmentedControl>
+        </Grid>
+    </Shell.FlyoutFooter>-->
+
+</Shell>

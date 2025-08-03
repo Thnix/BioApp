@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BioApp.Main.FrontEnd.Modules.Autentication.Pages.LoginPage"
+             xmlns:dataForm="clr-namespace:Syncfusion.Maui.DataForm;assembly=Syncfusion.Maui.DataForm"
+             xmlns:button="clr-namespace:Syncfusion.Maui.Toolkit.Buttons;assembly=Syncfusion.Maui.Toolkit"
+             xmlns:inputLayout="clr-namespace:Syncfusion.Maui.Core;assembly=Syncfusion.Maui.Core"
+             xmlns:sfavatar="clr-namespace:Syncfusion.Maui.Core;assembly=Syncfusion.Maui.Core"
+             xmlns:vm="clr-namespace:BioApp.Main.FrontEnd.Modules.Autentication.Login.ViewModels"
+             Shell.NavBarIsVisible="False"
+             Shell.FlyoutBehavior="Disabled"
+             Title="Inicio de sesión"           
+>
+    <ContentPage.BindingContext>
+        <vm:LoginPageViewModel />
+    </ContentPage.BindingContext>
+
+    <Grid RowDefinitions="*, *, Auto" 
+          VerticalOptions="Center" 
+          RowSpacing="30"
+    >
+        <VerticalStackLayout Grid.Row="0" 
+                             VerticalOptions="Center" 
+                             HorizontalOptions="Center"
+                             Spacing="20"
+        >
+            <sfavatar:SfAvatarView ContentType="Default"  
+                                   AvatarShape="Circle"
+                                   AvatarSize="ExtraLarge"
+                                   StrokeThickness="1"
+                                   Stroke="Black"
+                                   ImageSource="biologo2k.jpeg"
+                                   Aspect="Fill">
+            </sfavatar:SfAvatarView>
+
+            <Label
+                Text="¡Bienvenido a BioSport!"
+                FontSize="Title"  
+            />
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Grid.Row="1">
+            <dataForm:SfDataForm x:Name="logInForm"
+                                 DataObject="{Binding UserLoginData}"
+                                 MinimumHeightRequest="170"
+                                 LayoutType="TextInputLayout"
+                                 ValidationMode="LostFocus"
+                                 GenerateDataFormItem="OnGenerateDataFormItem"                       
+            >
+                <dataForm:SfDataForm.ErrorLabelTextStyle>
+                    <dataForm:DataFormTextStyle TextColor="{AppThemeBinding Light={DynamicResource PrimaryColorLight}, Dark={DynamicResource PrimaryColorDark}}"
+                                                FontFamily="Roboto-Regular"
+                                                FontSize="14"
+                    />
+                </dataForm:SfDataForm.ErrorLabelTextStyle>
+
+                <dataForm:SfDataForm.LabelTextStyle>
+                    <dataForm:DataFormTextStyle TextColor="{AppThemeBinding Light={DynamicResource }, Dark={DynamicResource PlaceholderTextColorDark}}"
+                                                FontFamily="Arial"
+                                                FontSize="14"
+                    />
+                </dataForm:SfDataForm.LabelTextStyle>
+
+                <dataForm:SfDataForm.EditorTextStyle>
+                    <dataForm:DataFormTextStyle TextColor="{AppThemeBinding Light={DynamicResource PrimaryTextColorLight}, Dark={DynamicResource PrimaryTextColorDark}}"
+                                                FontFamily="Roboto-Regular"
+                                                FontSize="14"
+                    />
+                </dataForm:SfDataForm.EditorTextStyle>
+
+                <dataForm:SfDataForm.TextInputLayoutSettings>
+                    <dataForm:TextInputLayoutSettings FocusedStroke="#F68338"/>
+                </dataForm:SfDataForm.TextInputLayoutSettings>
+            </dataForm:SfDataForm>
+
+            <button:SfButton x:Name="ForgotPasswordButton" 
+                             Text="¿Olvidó su contraseña?" 
+                             HorizontalOptions="End"
+                             Margin="0,-20, 0, 20"
+                             Background="Transparent"
+                             TextColor="Black"
+            />
+
+            <button:SfButton x:Name="LogInButton" 
+                             Text="Ingresar"
+                             TextColor="White"
+                             Command="{Binding LoginCommand}"
+                             Margin="20,0"                
+            />
+        </VerticalStackLayout>
+
+        <HorizontalStackLayout Grid.Row="2"
+                               VerticalOptions="Start"
+                               HorizontalOptions="Center"
+        >
+            <Label Text="¿No tienes una cuenta?"
+                   FontFamily="Roboto-Regular"
+                   VerticalOptions="Center"
+                   FontSize="Small"
+            />
+
+            <button:SfButton Text="Registrarse"
+                             Background="Transparent"
+                             FontFamily="Roboto-Medium"
+                             VerticalOptions="Center"
+                             TextColor="Black"
+                             Command="{Binding GoToRegisterPageCommand}"
+            />
+        </HorizontalStackLayout>
+    </Grid>
+</ContentPage>
